@@ -1139,6 +1139,13 @@ function App() {
 
   return (
     <main className="min-h-screen m-0 p-0 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+      {/* Persistent audio element across all views so playback continues while browsing Articles */}
+      <audio
+        ref={audioRef}
+        src={currentTrack.audio}
+        onEnded={handleAudioEnded}
+        preload="metadata"
+      />
       <AnimatePresence mode="wait">
         {view === 'home' ? (
           <motion.div
@@ -1310,12 +1317,6 @@ function App() {
 
               {/* Music / Currently Playing Section */}
               <section id="music" className="sm:px-8 px-4 mt-6 sm:mt-8">
-                <audio 
-                  ref={audioRef} 
-                  src={currentTrack.audio} 
-                  onEnded={handleAudioEnded}
-                  preload="metadata"
-                />
                 <div className="bg-neutral-50/80 dark:bg-[#1D1D1D]/80 rounded-2xl border border-neutral-200/60 dark:border-[#292929] p-3.5 sm:p-4 transition-all duration-300 hover:shadow-xs group">
                   <div className="flex items-center justify-between gap-3.5">
                     <div className="flex items-center gap-3.5 min-w-0">
