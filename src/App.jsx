@@ -690,8 +690,15 @@ function App() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [formStatus, setFormStatus] = useState(null) // null, 'sending', 'success'
 
-  // YouTube Music Track: Where We're Going - Hans Zimmer (Interstellar)
+  // YouTube Music Playlist
   const playlist = [
+    {
+      title: "La La Land",
+      artist: "Taba Chake",
+      cover: "/images/la_la_land_cover.jpg",
+      audio: "/audio/la_la_land.m4a",
+      youtubeUrl: "https://music.youtube.com/watch?v=qsNyev6Q1sE&list=LM"
+    },
     {
       title: "Where We're Going (Slowed + Reverb)",
       artist: "Hans Zimmer — Interstellar",
