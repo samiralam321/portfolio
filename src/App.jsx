@@ -700,6 +700,13 @@ function App() {
       youtubeUrl: "https://music.youtube.com/watch?v=qsNyev6Q1sE&list=LM"
     },
     {
+      title: "Sailor Song",
+      artist: "Cody Murray, Gianna Brielle Perez",
+      cover: "/images/sailor_song_cover.jpg",
+      audio: "/audio/sailor_song.m4a",
+      youtubeUrl: "https://music.youtube.com/watch?v=S3edA2VdbEI&list=LM"
+    },
+    {
       title: "Where We're Going (Slowed + Reverb)",
       artist: "Hans Zimmer — Interstellar",
       cover: "/images/interstellar_cover.jpg",
