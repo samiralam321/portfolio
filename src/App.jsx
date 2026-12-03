@@ -707,6 +707,13 @@ function App() {
       youtubeUrl: "https://music.youtube.com/watch?v=S3edA2VdbEI&list=LM"
     },
     {
+      title: "A Fool for You",
+      artist: "Shau Evans",
+      cover: "/images/a_fool_for_you_cover.jpg",
+      audio: "/audio/a_fool_for_you.m4a",
+      youtubeUrl: "https://music.youtube.com/watch?v=FaRI1Mr70WQ&list=LM"
+    },
+    {
       title: "Where We're Going (Slowed + Reverb)",
       artist: "Hans Zimmer — Interstellar",
       cover: "/images/interstellar_cover.jpg",
@@ -718,12 +725,34 @@ function App() {
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0)
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
   const audioRef = React.useRef(null)
+  const shouldAutoPlayRef = React.useRef(false)
+  const hasMountedAudioRef = React.useRef(false)
 
   const currentTrack = playlist[currentTrackIndex]
+
+  useEffect(() => {
+    if (!hasMountedAudioRef.current) {
+      hasMountedAudioRef.current = true
+      return
+    }
+    const audio = audioRef.current
+    if (!audio) return
+    audio.load()
+    if (shouldAutoPlayRef.current) {
+      shouldAutoPlayRef.current = false
+      audio.play().then(() => {
+        setIsPlayingAudio(true)
+      }).catch(err => {
+        console.error("Audio playback error:", err)
+        setIsPlayingAudio(false)
+      })
+    }
+  }, [currentTrackIndex])
 
   const togglePlayAudio = () => {
     if (!audioRef.current) return
     if (isPlayingAudio) {
+      shouldAutoPlayRef.current = false
       audioRef.current.pause()
       setIsPlayingAudio(false)
     } else {
@@ -737,22 +766,12 @@ function App() {
 
   const switchTrack = (direction) => {
     if (playlist.length > 1) {
-      const newIndex = direction === 'next' 
-        ? (currentTrackIndex + 1) % playlist.length
-        : (currentTrackIndex - 1 + playlist.length) % playlist.length
-      setCurrentTrackIndex(newIndex)
-      setTimeout(() => {
-        if (audioRef.current) {
-          audioRef.current.load()
-          if (isPlayingAudio) {
-            audioRef.current.play().then(() => {
-              setIsPlayingAudio(true)
-            }).catch(err => {
-              console.error("Audio playback error:", err)
-            })
-          }
-        }
-      }, 50)
+      shouldAutoPlayRef.current = isPlayingAudio
+      setCurrentTrackIndex(prev =>
+        direction === 'next'
+          ? (prev + 1) % playlist.length
+          : (prev - 1 + playlist.length) % playlist.length
+      )
     } else if (audioRef.current) {
       // Single track: replay from start or seek
       if (direction === 'prev') {
@@ -772,18 +791,8 @@ function App() {
 
   const handleAudioEnded = () => {
     if (playlist.length > 1) {
-      const nextIndex = (currentTrackIndex + 1) % playlist.length
-      setCurrentTrackIndex(nextIndex)
-      setTimeout(() => {
-        if (audioRef.current) {
-          audioRef.current.load()
-          audioRef.current.play().then(() => {
-            setIsPlayingAudio(true)
-          }).catch(err => {
-            console.error("Audio playback error:", err)
-          })
-        }
-      }, 100)
+      shouldAutoPlayRef.current = true
+      setCurrentTrackIndex(prev => (prev + 1) % playlist.length)
     } else {
       setIsPlayingAudio(false)
       if (audioRef.current) {
