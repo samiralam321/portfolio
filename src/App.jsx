@@ -894,7 +894,7 @@ function App() {
     {
       name: "X (Twitter)",
       icon: <Twitter className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />,
-      url: "https://x.com/SamAlCse"
+      url: "https://x.com/CodeLvM"
     },
     {
       name: "YouTube",
@@ -1214,7 +1214,7 @@ function App() {
 
                     <Tooltip content="X / Twitter">
                       <a 
-                        href="https://x.com/SamAlCse" 
+                        href="https://x.com/CodeLvM" 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         aria-label="X / Twitter"
