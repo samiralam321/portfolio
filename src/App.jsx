@@ -682,7 +682,7 @@ function App() {
   })
 
   const [visitorCount, setVisitorCount] = useState(() => {
-    const cached = localStorage.getItem('portfolio_visitor_count')
+    const cached = localStorage.getItem('portfolio_site_visits')
     const parsed = cached ? Number(cached) : NaN
     return Number.isFinite(parsed) && parsed >= 0 ? parsed : null
   })
@@ -690,13 +690,13 @@ function App() {
   useEffect(() => {
     let isMounted = true
     if (!visitorFetchPromise) {
-      const alreadyCounted = sessionStorage.getItem('portfolio_visit_recorded') === '1'
+      const alreadyCounted = sessionStorage.getItem('portfolio_visit_v2_recorded') === '1'
       if (!alreadyCounted) {
-        sessionStorage.setItem('portfolio_visit_recorded', '1')
+        sessionStorage.setItem('portfolio_visit_v2_recorded', '1')
       }
       const endpoint = alreadyCounted
-        ? 'https://abacus.jasoncameron.dev/get/samirintech.vercel.app/visitors'
-        : 'https://abacus.jasoncameron.dev/hit/samirintech.vercel.app/visitors'
+        ? 'https://abacus.jasoncameron.dev/get/samirintech.vercel.app/site_visits'
+        : 'https://abacus.jasoncameron.dev/hit/samirintech.vercel.app/site_visits'
 
       visitorFetchPromise = fetch(endpoint)
         .then(res => (res.ok ? res.json() : null))
@@ -707,12 +707,38 @@ function App() {
     visitorFetchPromise.then(count => {
       if (isMounted && count !== null) {
         setVisitorCount(count)
-        localStorage.setItem('portfolio_visitor_count', String(count))
+        localStorage.setItem('portfolio_site_visits', String(count))
       }
     })
 
+    let eventSource = null
+    if (typeof EventSource !== 'undefined') {
+      try {
+        eventSource = new EventSource('https://abacus.jasoncameron.dev/stream/samirintech.vercel.app/site_visits')
+        eventSource.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data)
+            if (isMounted && typeof data?.value === 'number' && data.value >= 0) {
+              setVisitorCount(data.value)
+              localStorage.setItem('portfolio_site_visits', String(data.value))
+            }
+          } catch {
+            // Ignore malformed SSE payloads
+          }
+        }
+        eventSource.onerror = () => {
+          eventSource?.close()
+        }
+      } catch {
+        // Fallback silently if EventSource is unavailable
+      }
+    }
+
     return () => {
       isMounted = false
+      if (eventSource) {
+        eventSource.close()
+      }
     }
   }, [])
 
