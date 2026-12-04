@@ -26,7 +26,8 @@ import {
   Search,
   X,
   RefreshCw,
-  Tag
+  Tag,
+  Eye
 } from 'lucide-react'
 
 // Custom inline SVG icons for Github, Linkedin, Twitter, and YouTubeMusic
@@ -670,12 +671,50 @@ const ArticlesView = ({ onBack }) => {
   )
 }
 
+// Deduplicate visitor counter fetch across React StrictMode mounts
+let visitorFetchPromise = null
+
 // ─── Main App ────────────────────────────────────────────────────────────────
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem('theme') === 'dark' || 
       (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
   })
+
+  const [visitorCount, setVisitorCount] = useState(() => {
+    const cached = localStorage.getItem('portfolio_visitor_count')
+    const parsed = cached ? Number(cached) : NaN
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : null
+  })
+
+  useEffect(() => {
+    let isMounted = true
+    if (!visitorFetchPromise) {
+      const alreadyCounted = sessionStorage.getItem('portfolio_visit_recorded') === '1'
+      if (!alreadyCounted) {
+        sessionStorage.setItem('portfolio_visit_recorded', '1')
+      }
+      const endpoint = alreadyCounted
+        ? 'https://abacus.jasoncameron.dev/get/samirintech.vercel.app/visitors'
+        : 'https://abacus.jasoncameron.dev/hit/samirintech.vercel.app/visitors'
+
+      visitorFetchPromise = fetch(endpoint)
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => (typeof data?.value === 'number' && data.value >= 0 ? data.value : null))
+        .catch(() => null)
+    }
+
+    visitorFetchPromise.then(count => {
+      if (isMounted && count !== null) {
+        setVisitorCount(count)
+        localStorage.setItem('portfolio_visitor_count', String(count))
+      }
+    })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   const getInitialView = () => {
     if (typeof window !== 'undefined') {
@@ -1618,6 +1657,17 @@ function App() {
                   ))}
                 </div>
               </section>
+
+              {/* Dashed divider */}
+              <div className="border-b border-dashed border-neutral-200/80 dark:border-[#292929] my-8 sm:my-10 mx-4 sm:mx-8"></div>
+
+              {/* Footer: Total Visitors */}
+              <footer className="sm:px-8 px-4 flex items-center justify-between text-[11px] sm:text-xs text-neutral-500 dark:text-[#A3A3A3]">
+                <span className="inline-flex items-center gap-1.5 tabular-nums">
+                  <Eye className="size-3.5 text-neutral-400 dark:text-[#737373]" />
+                  <span>Total visitors: {visitorCount !== null ? visitorCount.toLocaleString() : '—'}</span>
+                </span>
+              </footer>
 
             </div>
           </motion.div>
