@@ -1135,7 +1135,7 @@ function App() {
       description: "Curated discovery hub connecting students with verified internships, hackathons, and official early-career portals.",
       tech: ["React 19", "TypeScript", "Tailwind CSS v4", "Motion", "Lenis", "Vite"],
       image: "/images/internify_banner.webp",
-      imageFit: "object-cover object-top",
+      imageFit: "object-cover object-left-top",
       imageBg: "bg-[#ffc629]",
       links: [
         { name: "Website", url: "https://internify-campus.vercel.app/", icon: <Globe className="size-3" /> },
