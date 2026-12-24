@@ -1120,12 +1120,12 @@ function App() {
     {
       title: "Trackr",
       period: "Featured Project",
-      description: "Built a distraction-free space for students who actually want to get things done.",
-      tech: ["Next.js 16", "React 19", "Tailwind CSS v4", "Supabase", "Vercel"],
-      image: "/images/trackr_mockup.jpg",
+      description: "A social network where students show their work, with daily progress posts, streaks, a daily quiz, live chat, and open internships and hackathons.",
+      tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Supabase", "Vercel"],
+      image: "/images/trackr_banner.webp",
       imageFit: "object-cover object-top",
       links: [
-        { name: "Website", url: "https://trackr-ten-eta.vercel.app/", icon: <Globe className="size-3" /> },
+        { name: "Website", url: "https://trackr-connect.vercel.app/", icon: <Globe className="size-3" /> },
         { name: "GitHub", url: "https://github.com/samiralam321/NewTrackr", icon: <Github className="size-3" /> }
       ]
     },
