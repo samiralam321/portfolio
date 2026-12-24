@@ -1133,7 +1133,7 @@ function App() {
       title: "Internify",
       period: "Featured Project",
       description: "Live internships and fresher jobs for your graduation batch, with job alerts, referral help, a resume fit check, and an application tracker.",
-      tech: ["React 19", "TypeScript", "Tailwind CSS v4", "Motion", "Lenis", "Vite"],
+      tech: ["React 19", "TypeScript", "Node.js", "PostgreSQL", "Web Push", "Vite"],
       image: "/images/internify_banner.webp",
       imageFit: "object-cover object-left-top",
       imageBg: "bg-[#ffc629]",
